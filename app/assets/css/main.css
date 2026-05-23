@@ -1,0 +1,223 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ──────────────────────────────────────────────────────
+   PixelMuse Pro Studio — Design Token System
+   Based on design handoff: dark-first, accent-driven
+   ────────────────────────────────────────────────────── */
+
+@theme {
+  /* Accent (mint green default) */
+  --color-accent: #6ee7b7;
+  --color-accent-dim: rgba(110, 231, 183, 0.14);
+  --color-accent-soft: rgba(110, 231, 183, 0.08);
+  --color-accent-text: #0c0d10;
+
+  /* Dark palette (default) */
+  --color-pm-bg: #0c0d10;
+  --color-pm-bg-soft: #101216;
+  --color-pm-panel: #15171b;
+  --color-pm-panel2: #1d2026;
+  --color-pm-panel3: #23262d;
+  --color-pm-rule: #26292f;
+  --color-pm-rule-soft: #1d2026;
+  --color-pm-text: #e6e8ec;
+  --color-pm-text2: #a0a4ac;
+  --color-pm-text3: #6b6f78;
+
+  /* Radius system */
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  /* Shadows (dark mode) */
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  /* Font families */
+  --font-sans: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+}
+
+/* ── Light mode overrides ──────────────────────────── */
+:root:not(.dark) {
+  --color-pm-bg: #f7f7f5;
+  --color-pm-bg-soft: #fbfbf9;
+  --color-pm-panel: #ffffff;
+  --color-pm-panel2: #f1f1ee;
+  --color-pm-panel3: #e6e6e2;
+  --color-pm-rule: #dedcd6;
+  --color-pm-rule-soft: #ececea;
+  --color-pm-text: #1a1816;
+  --color-pm-text2: #56524c;
+  --color-pm-text3: #8a857d;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Dark mode values ──────────────────────────────── */
+.dark {
+  --color-pm-bg: #0c0d10;
+  --color-pm-bg-soft: #101216;
+  --color-pm-panel: #15171b;
+  --color-pm-panel2: #1d2026;
+  --color-pm-panel3: #23262d;
+  --color-pm-rule: #26292f;
+  --color-pm-rule-soft: #1d2026;
+  --color-pm-text: #e6e8ec;
+  --color-pm-text2: #a0a4ac;
+  --color-pm-text3: #6b6f78;
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+/* ── Base styles ───────────────────────────────────── */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-pm-bg);
+  color: var(--color-pm-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-pm-text3);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+details summary {
+  list-style: none;
+}
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ── Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-pm-rule);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-pm-text3);
+}
+
+/* ── Keyframes ─────────────────────────────────────── */
+@keyframes pm-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pm-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes pm-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pm-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Utility classes ───────────────────────────────── */
+.pm-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--color-pm-panel) 0%,
+    var(--color-pm-panel2) 50%,
+    var(--color-pm-panel) 100%
+  );
+  background-size: 200% 100%;
+  animation: pm-shimmer 1.6s infinite linear;
+}
+
+.pm-dots-bg {
+  background-image: radial-gradient(var(--color-pm-rule) 1px, transparent 1px);
+  background-size: 14px 14px;
+  background-color: var(--color-pm-bg);
+}
+
+.pm-mono {
+  font-family: var(--font-mono);
+}
+
+.pm-fade-in {
+  animation: pm-fade-in 0.2s ease-out;
+}
+
+/* ── Form focus glow ───────────────────────────────── */
+.pm-input {
+  width: 100%;
+  background: var(--color-pm-bg);
+  border: 1px solid var(--color-pm-rule);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--color-pm-text);
+  font-family: var(--font-sans);
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.pm-input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-dim);
+}
+
+.pm-input-mono {
+  font-family: var(--font-mono);
+}
+
+/* ── Dot pattern bg for canvas areas ───────────────── */
+.pm-canvas-bg {
+  position: relative;
+  background-image: radial-gradient(var(--color-pm-rule) 1px, transparent 1px);
+  background-size: 14px 14px;
+  background-color: var(--color-pm-bg);
+}
+
+/* ── Page transition ───────────────────────────────── */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.15s ease;
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
